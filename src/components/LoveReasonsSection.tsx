@@ -1,4 +1,4 @@
-import { Heart, Sparkles } from "lucide-react";
+import { Heart, Sparkles, Star } from "lucide-react";
 
 const reasons = [
   "Tu sonrisa que ilumina mis días más grises",
@@ -13,32 +13,35 @@ const reasons = [
 
 const LoveReasonsSection = () => {
   return (
-    <section className="py-20 px-4 bg-background">
+    <section className="py-24 px-4 bg-rose-50/30">
       <div className="container max-w-2xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Lo que amo de ti <Sparkles className="inline w-8 h-8 text-gold-warm" />
+        <div className="text-center mb-16 relative">
+          <div className="absolute -top-10 left-1/2 -translate-x-1/2 text-primary opacity-20">
+            <Heart className="w-24 h-24 fill-current blur-[1px]" />
+          </div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-4 relative z-10">
+            Lo que amo de ti <Sparkles className="inline w-10 h-10 text-primary animate-pulse" />
           </h2>
-          <p className="text-muted-foreground font-body">
-            Cada razón es una estrella en mi cielo
+          <p className="text-muted-foreground font-body text-lg italic">
+            "Cada razón es un latido de mi corazón..."
           </p>
         </div>
-        
-        <div className="space-y-4">
+
+        <div className="grid gap-6">
           {reasons.map((reason, index) => (
             <div
               key={index}
-              className={`romantic-card p-5 flex items-start gap-4 opacity-0 animate-fade-in-up stagger-${index + 1}`}
+              className={`romantic-card p-6 flex items-start gap-4 opacity-0 animate-fade-in-up stagger-${index + 1} hover:scale-[1.02] transition-transform duration-300 group`}
               style={{ animationFillMode: "forwards" }}
             >
-              <span className="flex-shrink-0 w-8 h-8 rounded-full bg-accent flex items-center justify-center text-primary font-display font-bold text-sm">
-                {index + 1}
-              </span>
-              <p className="font-body text-foreground text-lg leading-relaxed pt-1">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-display font-bold text-lg group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                <Star className="w-4 h-4" />
+              </div>
+              <p className="font-body text-foreground text-xl leading-relaxed pt-1.5 font-medium">
                 {reason}
               </p>
-              <Heart 
-                className="flex-shrink-0 w-5 h-5 text-primary/60 fill-current ml-auto mt-1.5" 
+              <Heart
+                className="flex-shrink-0 w-6 h-6 text-primary/40 fill-current ml-auto mt-2 transition-colors duration-300 group-hover:text-primary"
               />
             </div>
           ))}

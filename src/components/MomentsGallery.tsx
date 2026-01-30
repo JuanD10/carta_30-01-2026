@@ -35,7 +35,7 @@ const MomentsGallery = () => {
             Cada foto cuenta nuestra historia de amor
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {moments.map((moment, index) => (
             <div
